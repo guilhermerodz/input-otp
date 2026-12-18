@@ -31,4 +31,21 @@ test.describe('Props tests', () => {
 
     await expect(input7).toHaveAttribute('pattern', ' ')
   })
+
+  test('should take defaultValue without a React warning', async ({ page }) => {
+    const errors: string[] = []
+    page.on('console', message => {
+      if (message.type() === 'error') errors.push(message.text())
+    })
+    await page.reload()
+
+    const input8 = page.getByTestId('input-otp-8')
+    await expect(input8).toHaveValue('123')
+    await input8.press('End')
+    await input8.pressSequentially('4')
+    await expect(input8).toHaveValue('1234')
+
+    // React warns when an input gets both `value` and `defaultValue`.
+    expect(errors.filter(error => error.includes('defaultValue'))).toEqual([])
+  })
 })

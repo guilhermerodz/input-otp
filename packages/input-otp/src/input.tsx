@@ -15,6 +15,7 @@ export const OTPInput = React.forwardRef<HTMLInputElement, OTPInputProps>(
   (
     {
       value: uncheckedValue,
+      defaultValue,
       onChange: uncheckedOnChange,
       maxLength,
       textAlign = 'left',
@@ -37,7 +38,7 @@ export const OTPInput = React.forwardRef<HTMLInputElement, OTPInputProps>(
   ) => {
     // Only used when `value` state is not provided
     const [internalValue, setInternalValue] = React.useState(
-      typeof props.defaultValue === 'string' ? props.defaultValue : '',
+      typeof defaultValue === 'string' ? defaultValue : '',
     )
 
     // Definitions
