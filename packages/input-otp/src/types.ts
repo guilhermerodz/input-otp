@@ -13,25 +13,25 @@ type OverrideProps<T, R> = Omit<T, keyof R> & R
 type OTPInputBaseProps = OverrideProps<
   React.InputHTMLAttributes<HTMLInputElement>,
   {
-    value?: string
-    onChange?: (newValue: string) => unknown
+    value?: string | undefined
+    onChange?: ((newValue: string) => unknown) | undefined
 
     maxLength: number
 
-    textAlign?: 'left' | 'center' | 'right'
+    textAlign?: 'left' | 'center' | 'right' | undefined
 
     // Deliberately variadic until 2.0.0: narrowing to `(value: string)`
     // breaks compilation of handlers typed with extra or non-string params
     // (e.g. react-hook-form's `handleSubmit(onSubmit)` passed directly).
-    onComplete?: (...args: any[]) => unknown
-    pushPasswordManagerStrategy?: 'increase-width' | 'none'
-    pasteTransformer?: (pasted: string) => string
+    onComplete?: ((...args: any[]) => unknown) | undefined
+    pushPasswordManagerStrategy?: 'increase-width' | 'none' | undefined
+    pasteTransformer?: ((pasted: string) => string) | undefined
 
-    containerClassName?: string
+    containerClassName?: string | undefined
 
-    noScriptCSSFallback?: string | null
+    noScriptCSSFallback?: string | null | undefined
 
-    nonce?: string
+    nonce?: string | undefined
   }
 >
 type InputOTPRenderFn = (props: RenderProps) => React.ReactNode
